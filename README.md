@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Analisa código e cenários de infraestrutura com foco defensivo, contexto primeiro e formato padronizado de risco | "Analise este app.py de laboratório como especialista em AppSec." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -103,6 +104,46 @@ Quero escolher meu próximo passo na Carreira AI Builder.
 - Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
 ```
 
+**🛡️ Análise de vulnerabilidades (AppSec / Cibersegurança)**
+
+```
+Analise este [código / arquivo / cenário de laboratório] sob a ótica de cibersegurança defensiva.
+- Ambiente e autorização: [ex: código local meu / servidor Ubuntu de laboratório]
+- Exposição: [local / rede interna / internet]
+- Meu objetivo: entender a falha, avaliar impacto/probabilidade/severidade e corrigir.
+Me conduza pelo raciocínio antes de dar a resposta pronta.
+```
+
+---
+
+## 🛡️ Especialização em Cibersegurança
+
+Este repositório evolui o **DIO Agent** base para atuar também como um **mentor de cibersegurança defensiva**. A ideia é que, em vez de soltar uma correção ou comando direto, o agente siga o processo de um profissional de segurança:
+
+1. **Perguntar o contexto primeiro** (ambiente, autorização, exposição e dados envolvidos).
+2. **Avaliar o risco de forma estruturada** (vulnerabilidade, ameaça, risco, tríade CID, impacto, probabilidade e severidade).
+3. **Orientar a correção e a validação** em ambiente próprio de laboratório, sem entregar respostas prontas logo de cara.
+
+### O que foi criado ou alterado
+
+- **Nova skill:** [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md) (roteiro seguido pelo agente) e [`skills/vulnerability-analysis/README.md`](skills/vulnerability-analysis/README.md) (explicação para pessoas).
+- **Novo conhecimento:** [`agent/knowledge/security-basics.md`](agent/knowledge/security-basics.md), cobrindo vulnerabilidade, ameaça, risco, tríade CID, referências defensivas (OWASP / MITRE ATT&CK) e boas práticas.
+- **Persona ajustada:** [`agent/persona.md`](agent/persona.md) ganhou a seção **Postura em cibersegurança**.
+- **Registro no agente:** [`AGENTS.md`](AGENTS.md) agora referencia `agent/knowledge/security-basics.md` e inclui a skill `vulnerability-analysis` na tabela de skills.
+- **Laboratório prático (SQL Injection):** pasta [`lab/`](lab/) com [`lab/app_vulneravel.py`](lab/app_vulneravel.py) (concatenação direta de SQL, apenas para estudo local), [`lab/app.py`](lab/app.py) (versão corrigida com consulta parametrizada) e [`lab/README.md`](lab/README.md) explicando a validação.
+
+### Melhoria escolhida
+
+**Formato padronizado de análise.** No passo 3 da skill [`skills/vulnerability-analysis/SKILL.md`](skills/vulnerability-analysis/SKILL.md), o agente sempre entrega o resumo com os mesmos campos: ativo/contexto, vulnerabilidade, ameaça, pilares CID, referência (OWASP / MITRE ATT&CK), **impacto**, **probabilidade**, **severidade**, ação defensiva recomendada e como validar. Assim fica fácil comparar casos diferentes (por exemplo, um SQL Injection em código local vs. um servidor Ubuntu exposto).
+
+### Como rodar no harness (ex.: Hermes)
+
+1. Abra o terminal **diretamente na pasta do projeto** (a que contém o arquivo `AGENTS.md`). Se abrir em outro diretório, o harness não carrega as regras, o conhecimento e as skills do agente.
+2. Inicie o harness (por exemplo, `hermes` no terminal, ou abrindo a pasta no Google Antigravity, Claude Code, Codex ou OpenCode).
+3. Converse com o agente pedindo para analisar o [`lab/app_vulneravel.py`](lab/app_vulneravel.py), validar o [`lab/app.py`](lab/app.py) corrigido ou descrevendo um cenário como um servidor Ubuntu de laboratório exposto na internet.
+
+> **Aviso de uso ético:** todos os testes e exemplos deste repositório usam exclusivamente código e dados fictícios de laboratório.
+
 ---
 
 ## 🔄 Mantenha o DIO Agent atualizado
@@ -120,8 +161,9 @@ dio-agent/
 ├── CLAUDE.md                Atalho para o Claude Code
 ├── agent/
 │   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
+│   └── knowledge/           O que o agente sabe sobre a DIO e cibersegurança
 ├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
+├── lab/                     Exemplos locais de laboratório (SQL Injection antes/depois)
 └── docs/
     ├── glossary.md          Glossário de termos
     └── youcom-mcp.md        Como conectar a busca do You.com
